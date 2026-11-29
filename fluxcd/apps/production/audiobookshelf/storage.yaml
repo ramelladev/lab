@@ -3,10 +3,10 @@ kind: PersistentVolume
 metadata:
   name: audiobookshelf-audiobooks-pv
   namespace: audiobookshelf
-  storageClassName: ""
   labels:
     store: audiobookshelf-audiobooks
 spec:
+  storageClassName: ""
   accessModes:
     - ReadWriteMany
   persistentVolumeReclaimPolicy: Retain
@@ -21,10 +21,10 @@ kind: PersistentVolume
 metadata:
   name: audiobookshelf-metadata-pv
   namespace: audiobookshelf
-  storageClassName: ""
   labels:
     store: audiobookshelf-metadata
 spec:
+  storageClassName: ""
   accessModes:
     - ReadWriteMany
   persistentVolumeReclaimPolicy: Retain
