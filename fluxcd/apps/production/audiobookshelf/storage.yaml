@@ -39,6 +39,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: audiobookshelf-metadata-pvc
 spec:
+  storageClassName: ""
   selector:
     matchLabels:
       store: audiobookshelf-metadata
@@ -53,6 +54,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: audiobookshelf-config-pvc
 spec:
+  storageClassName: ""
   accessModes:
     - ReadWriteOnce
   resources:
@@ -64,6 +66,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: audiobookshelf-audiobooks-pvc
 spec:
+  storageClassName: ""
   selector:
     matchLabels:
       store: audiobookshelf-audiobooks
