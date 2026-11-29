@@ -54,7 +54,6 @@ kind: PersistentVolumeClaim
 metadata:
   name: audiobookshelf-config-pvc
 spec:
-  storageClassName: ""
   accessModes:
     - ReadWriteOnce
   resources:
