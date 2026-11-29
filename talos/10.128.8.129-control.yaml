@@ -1,0 +1,407 @@
+version: v1alpha1 # Indicates the schema used to decode the contents.
+debug: false # Enable verbose logging to the console.
+persist: true
+# Provides machine specific configuration options.
+machine:
+    type: controlplane # Defines the role of the machine within the cluster.
+    token: rcqi6i.2pwfs3lhl76hlppg # The `token` is used by a machine to join the PKI of the cluster.
+    # The root certificate authority of the PKI.
+    ca:
+        crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJQakNCOGFBREFnRUNBaEF0d3V6aEJ6TkQ2eHBvcVdvNi9ORllNQVVHQXl0bGNEQVFNUTR3REFZRFZRUUsKRXdWMFlXeHZjekFlRncweU5qRXhNVGN4TlRFNE1UbGFGdzB6TmpFeE1UUXhOVEU0TVRsYU1CQXhEakFNQmdOVgpCQW9UQlhSaGJHOXpNQ293QlFZREsyVndBeUVBY3FVaGxGS21DR3FBWDRIMXBzZmtVQnRLczN0djJIWEZkb0pUCmU1aGRpSnVqWVRCZk1BNEdBMVVkRHdFQi93UUVBd0lDaERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjREFRWUkKS3dZQkJRVUhBd0l3RHdZRFZSMFRBUUgvQkFVd0F3RUIvekFkQmdOVkhRNEVGZ1FVV1Q4QUtPTXJSZ25Ka3V1QgpWTjNFdUJvZGhGSXdCUVlESzJWd0EwRUFtaTRoWmJNVFhLODI3aThUUTdWV2JZc1VFUU9VK0svQ2FMeHY4ZkhHClVOMnlkbnFnSE15Ukl1L2h2TjNyQ25kb3BNRmNoNmdZaWtCZzRpeGZKbFVoRFE9PQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
+        key: LS0tLS1CRUdJTiBFRDI1NTE5IFBSSVZBVEUgS0VZLS0tLS0KTUM0Q0FRQXdCUVlESzJWd0JDSUVJQ3ZYMjdlVDduem5YOUhNeTQxMW9TZCsrTEZtYlpNVTFodGdQMmpIb09yMwotLS0tLUVORCBFRDI1NTE5IFBSSVZBVEUgS0VZLS0tLS0K
+    # Extra certificate subject alternative names for the machine's certificate.
+    certSANs: []
+    #   # Uncomment this to enable SANs.
+    #   - 10.0.0.10
+    #   - 172.16.0.10
+    #   - 192.168.0.10
+
+    # Features describe individual Talos features that can be switched on or off.
+    features:
+        diskQuotaSupport: true # Enable XFS project quota support for EPHEMERAL partition and user disks.
+    
+    # # Configures the logging system.
+    # logging:
+    #     # Logging destination.
+    #     destinations:
+    #         - endpoint: tcp://1.2.3.4:12345 # Where to send logs. Supported protocols are "tcp" and "udp".
+    #           format: json_lines # Logs format.
+    # logging:
+    #     # Logging destination.
+    #     destinations:
+    #         - endpoint: udp://127.0.0.1:12345 # Where to send logs. Supported protocols are "tcp" and "udp".
+    #           format: json_lines # Logs format.
+    #           # Extra tags (key-value) pairs to attach to every log message sent.
+    #           extraTags:
+    #             machine: worker-1
+
+    # # Configures the seccomp profiles for the machine.
+    # seccompProfiles:
+    #     - name: audit.json # The `name` field is used to provide the file name of the seccomp profile.
+    #       # The `value` field is used to provide the seccomp profile.
+    #       value:
+    #         defaultAction: SCMP_ACT_LOG
+# Provides cluster specific configuration options.
+cluster:
+    token: zad9sx.p9lblgttw9v9xm0i # The [bootstrap token](https://kubernetes.io/docs/reference/access-authn-authz/bootstrap-tokens/) used to join the cluster.
+    # Etcd specific configuration options.
+    etcd:
+        # The `ca` is the root certificate authority of the PKI.
+        ca:
+            crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJmakNDQVNPZ0F3SUJBZ0lRWWlOR2dabjBXZGdTWCtZTWJlbHVOVEFLQmdncWhrak9QUVFEQWpBUE1RMHcKQ3dZRFZRUUtFd1JsZEdOa01CNFhEVEkyTVRFeE56RTFNVGd4T1ZvWERUTTJNVEV4TkRFMU1UZ3hPVm93RHpFTgpNQXNHQTFVRUNoTUVaWFJqWkRCWk1CTUdCeXFHU000OUFnRUdDQ3FHU000OUF3RUhBMElBQkZTNFRIVzZTNDhkCjg3ZkhSTHBGaDkvK09iUit6ZTZ1RUhadmhScHZjU01BcVRSa1FaK091ZGs0bDR3K3pIaTRmUVRMbHRvMml5Z1gKZ01FNGdlK1NkSUdqWVRCZk1BNEdBMVVkRHdFQi93UUVBd0lDaERBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGQlFjRApBUVlJS3dZQkJRVUhBd0l3RHdZRFZSMFRBUUgvQkFVd0F3RUIvekFkQmdOVkhRNEVGZ1FVZTBPUDdYZ3dxS0RECkpRVGpmYVcxT2pzVk1oMHdDZ1lJS29aSXpqMEVBd0lEU1FBd1JnSWhBSWsyaFZtY3FwQXpvaFMrMmRsK1diM2EKMlNCbnZKeEt6SmlRSk9TTExyZGVBaUVBdkE1clVJT2NhQ1pleUdjRytXRVcvYW4zVERpaGZWbWI1VmlkcS9QUwpIUzA9Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+            key: LS0tLS1CRUdJTiBFQyBQUklWQVRFIEtFWS0tLS0tCk1IY0NBUUVFSU45S05SUFplWEVyNWNHYnRJREVucXZ2bGk5bU1nbEZpdHNZM0ZQR1NnOTBvQW9HQ0NxR1NNNDkKQXdFSG9VUURRZ0FFVkxoTWRicExqeDN6dDhkRXVrV0gzLzQ1dEg3TjdxNFFkbStGR205eEl3Q3BOR1JCbjQ2NQoyVGlYakQ3TWVMaDlCTXVXMmphTEtCZUF3VGlCNzVKMGdRPT0KLS0tLS1FTkQgRUMgUFJJVkFURSBLRVktLS0tLQo=
+        # The `advertisedSubnets` field configures the networks to pick etcd advertised IP from.
+        advertisedSubnets:
+            - 10.128.8.128/27
+        
+        # # The container image used to create the etcd service.
+        # image: registry.k8s.io/etcd:v3.7.3
+    
+    # # External cloud provider configuration.
+    # externalCloudProvider:
+    #     enabled: true # Enable external cloud provider.
+    #     # A list of urls that point to additional manifests for an external cloud provider.
+    #     manifests:
+    #         - https://raw.githubusercontent.com/kubernetes/cloud-provider-aws/v1.20.0-alpha.0/manifests/rbac.yaml
+    #         - https://raw.githubusercontent.com/kubernetes/cloud-provider-aws/v1.20.0-alpha.0/manifests/aws-cloud-controller-manager-daemonset.yaml
+
+    # # Settings for admin kubeconfig generation.
+    # adminKubeconfig:
+    #     certLifetime: 1h0m0s # Admin kubeconfig certificate lifetime (default is 1 year).
+---
+apiVersion: v1alpha1
+kind: DiscoveryServiceConfig
+name: default # Name of the discovery service configuration.
+endpoint: https://discovery.talos.dev/ # Discovery service endpoint to use.
+---
+apiVersion: v1alpha1
+kind: DiscoveryIdentityConfig
+clusterID: Uf0rDHaNbSXlp+e6Lkkxoq5BW0yMUs4GXMpZRuqZjz8= # Globally unique identifier for this cluster (base64 encoded random 32 bytes).
+clusterSecret: /aoPhFX081zVlpeNSdqtQ98d9Hl6ZEdsvt15/kKStQA= # Shared secret of cluster (base64 encoded random 32 bytes).
+---
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+# The installer describes the source of the installation.
+installer:
+    image: factory.talos.dev/metal-installer-secureboot/64db64cbf771f2729e69f886652f7efcff1fcb9431ce4199f0d1d7088a60904d:v1.14.6 # Allows for supplying the image used to perform the installation.
+# The provisioning describes how the installation disk should be provisioned.
+provisioning:
+    # Matches disks to initialize as physical volumes.
+    diskSelector:
+        match: disk.wwid == "eui.0025388491b8da74" # CEL expression matching a disk.
+    wipe: false # Indicates if the installation disk should be wiped at installation time.
+---
+apiVersion: v1alpha1
+kind: ResolverConfig
+# Configuration for host DNS resolver.
+hostDNS:
+    enabled: true # Enable host DNS caching resolver.
+    forwardKubeDNSToHost: true # Use the host DNS resolver as upstream for Kubernetes CoreDNS pods.
+---
+apiVersion: v1alpha1
+kind: VolumeConfig
+name: EPHEMERAL # Name of the volume.
+# The mount describes additional mount options.
+mount:
+    secure: true # Enable secure mount options (nosuid, nodev).
+
+# # The encryption describes how the volume is encrypted.
+# encryption:
+#     provider: luks2 # Encryption provider to use for the encryption.
+#     # Defines the encryption keys generation and storage method.
+#     keys:
+#         - slot: 0 # Key slot number for LUKS2 encryption.
+#           # Key which value is stored in the configuration file.
+#           static:
+#             passphrase: exampleKey # Defines the static passphrase value.
+#           
+#           # # KMS managed encryption key.
+#           # kms:
+#           #     endpoint: https://192.168.88.21:4443 # KMS endpoint to Seal/Unseal the key.
+#         - slot: 1 # Key slot number for LUKS2 encryption.
+#           # KMS managed encryption key.
+#           kms:
+#             endpoint: https://example-kms-endpoint.com # KMS endpoint to Seal/Unseal the key.
+#     cipher: aes-xts-plain64 # Cipher to use for the encryption. Depends on the encryption provider.
+#     blockSize: 4096 # Defines the encryption sector size.
+#     # Additional --perf parameters for the LUKS2 encryption.
+#     options:
+#         - no_read_workqueue
+#         - no_write_workqueue
+---
+apiVersion: v1alpha1
+kind: FilesystemTrimConfig
+interval: 168h0m0s # The interval at which the filesystems are trimmed.
+---
+apiVersion: v1alpha1
+kind: SecurityProfileConfig
+workloadIsolation: true # Enable workload isolation (run the container plane inside the sandbox namespace).
+---
+apiVersion: v1alpha1
+kind: HostnameConfig
+auto: stable # A method to automatically generate a hostname for the machine.
+
+# # A static hostname to set for the machine.
+# hostname: controlplane1
+# hostname: controlplane1.example.org
+---
+apiVersion: v1alpha1
+kind: KubeClusterConfig
+clusterName: ramelladev # The cluster name.
+endpoint: https://talos.ramella.dev:6443 # The Kubernetes API endpoint.
+---
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+# The `nodeIP` field is used to configure `--node-ip` flag for the kubelet.
+nodeIP:
+    # The `validSubnets` field configures the networks to pick kubelet node IP from.
+    validSubnets:
+        - 10.128.8.128/27
+# Configures the node labels for the machine.
+labels:
+    node-role.kubernetes.io/control-plane: ""
+---
+apiVersion: v1alpha1
+kind: KubeletConfig
+image: ghcr.io/siderolabs/kubelet:v1.37.1 # The container image used to run the kubelet component.
+# Provide extra configuration for the kubelet.
+config: {}
+defaultRuntimeSeccompProfileEnabled: true # Enable container runtime default Seccomp profile.
+---
+apiVersion: v1alpha1
+kind: KubeNetworkConfig
+dnsDomain: cluster.local # The domain used by Kubernetes DNS.
+# The pod subnet (CIDR), this can be a single value or two values for dual-stack clusters.
+podSubnets:
+    - 10.244.0.0/16
+# The service subnet (CIDR), this can be a single value or two values for dual-stack clusters.
+serviceSubnets:
+    - 10.96.0.0/12
+---
+apiVersion: v1alpha1
+kind: KubeAPIServerCAConfig
+# The currently active issuing certificate authority for the Kubernetes API server.
+issuingCA:
+    cert: |
+        -----BEGIN CERTIFICATE-----
+        MIIBijCCATCgAwIBAgIRAMjJZK2YXLPAotrTkyllOUMwCgYIKoZIzj0EAwIwFTET
+        MBEGA1UEChMKa3ViZXJuZXRlczAeFw0yNjExMTcxNTE4MTlaFw0zNjExMTQxNTE4
+        MTlaMBUxEzARBgNVBAoTCmt1YmVybmV0ZXMwWTATBgcqhkjOPQIBBggqhkjOPQMB
+        BwNCAAS7FoXF/dU64sifurZWGW3sNa8zM7PhrKH/UIV0KS4rm23xR3674vycSUkQ
+        +kqyUQdt1pxHCgmpwk/wnokxyQCao2EwXzAOBgNVHQ8BAf8EBAMCAoQwHQYDVR0l
+        BBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMA8GA1UdEwEB/wQFMAMBAf8wHQYDVR0O
+        BBYEFGDpo34eBjq21BgM0sSd9ainWvESMAoGCCqGSM49BAMCA0gAMEUCIQCpozbk
+        CoumZ/7eCJAOWAlVFpt0w4UlS0qRS45Xbv8oIAIgS5rwROnQBk69D/3JrpjYkEsP
+        Z9E+R7vDetSA6SGJ0y0=
+        -----END CERTIFICATE-----
+    key: |
+        -----BEGIN EC PRIVATE KEY-----
+        MHcCAQEEINhogj7b0gUpqAgXN3jSwAijG+NT+vv9hkHqcuA/P7/JoAoGCCqGSM49
+        AwEHoUQDQgAEuxaFxf3VOuLIn7q2Vhlt7DWvMzOz4ayh/1CFdCkuK5tt8Ud+u+L8
+        nElJEPpKslEHbdacRwoJqcJP8J6JMckAmg==
+        -----END EC PRIVATE KEY-----
+---
+apiVersion: v1alpha1
+kind: KubePrismConfig
+port: 7445 # KubePrism port.
+---
+apiVersion: v1alpha1
+kind: KubeAggregatorCAConfig
+# The currently active issuing certificate authority for the Kubernetes API aggregator flow.
+issuingCA:
+    cert: |
+        -----BEGIN CERTIFICATE-----
+        MIIBXjCCAQWgAwIBAgIQLxYh8EFDXvCU1Tu5J3MDejAKBggqhkjOPQQDAjAAMB4X
+        DTI2MTExNzE1MTgxOVoXDTM2MTExNDE1MTgxOVowADBZMBMGByqGSM49AgEGCCqG
+        SM49AwEHA0IABBMNEJbFc8xlF4MMB9hjaqoNX1iyvlZPTeyPFU4pUlph4AXT4uWS
+        6An9uqKR7EIY2AwYRWeH2XU/IvXHM0qoikSjYTBfMA4GA1UdDwEB/wQEAwIChDAd
+        BgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDwYDVR0TAQH/BAUwAwEB/zAd
+        BgNVHQ4EFgQUsg1smIyQKehnzD4+RI41fBFMeT0wCgYIKoZIzj0EAwIDRwAwRAIg
+        QNjtmKwOj2Vdj9q9xfF6FPg4haZfXz7seXRHtvlT0ZsCIGSKL6PbDTtPXDUd78PJ
+        s8v7K4u0HkMeRR4HnwgZcRqY
+        -----END CERTIFICATE-----
+    key: |
+        -----BEGIN EC PRIVATE KEY-----
+        MHcCAQEEIKhLsKt+oeCmFVOuzw6zH5CVh4JNvKh3NytPDgtWBwKpoAoGCCqGSM49
+        AwEHoUQDQgAEEw0QlsVzzGUXgwwH2GNqqg1fWLK+Vk9N7I8VTilSWmHgBdPi5ZLo
+        Cf26opHsQhjYDBhFZ4fZdT8i9cczSqiKRA==
+        -----END EC PRIVATE KEY-----
+---
+apiVersion: v1alpha1
+kind: KubeAdmissionControlConfig
+name: PodSecurity # Admission control plugin name, should be a valid Kubernetes admission control plugin name.
+# Kubernetes API server [admission control plugins](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/).
+configuration:
+    apiVersion: pod-security.admission.config.k8s.io/v1alpha1
+    defaults:
+        audit: restricted
+        audit-version: latest
+        enforce: baseline
+        enforce-version: latest
+        warn: restricted
+        warn-version: latest
+    exemptions:
+        namespaces:
+            - kube-system
+        runtimeClasses: []
+        usernames: []
+    kind: PodSecurityConfiguration
+---
+apiVersion: v1alpha1
+kind: KubeAuditPolicyConfig
+# Kubernetes API server [audit policy](https://kubernetes.io/docs/tasks/debug-application-cluster/audit/) configuration.
+configuration:
+    apiVersion: audit.k8s.io/v1
+    kind: Policy
+    rules:
+        - level: Metadata
+---
+apiVersion: v1alpha1
+kind: KubeAuthenticationConfig
+# Kubernetes API server [authentication](https://kubernetes.io/docs/reference/access-authn-authz/authentication/) configuration.
+configuration:
+    anonymous:
+        conditions:
+            - path: /livez
+            - path: /readyz
+            - path: /healthz
+        enabled: true
+    jwt: []
+---
+apiVersion: v1alpha1
+kind: KubeAuthorizerConfig
+name: node # Name of the authorizer, should be be DNS1123 labels like myauthorizername or subdomains like myauthorizer.example.domain.
+type: Node # Type is the name of the authorizer.
+---
+apiVersion: v1alpha1
+kind: KubeAuthorizerConfig
+name: rbac # Name of the authorizer, should be be DNS1123 labels like myauthorizername or subdomains like myauthorizer.example.domain.
+type: RBAC # Type is the name of the authorizer.
+---
+apiVersion: v1alpha1
+kind: KubeEtcdEncryptionConfig
+# Kubernetes API server [encryption of secret data at rest](https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/).
+config:
+    resources:
+        - providers:
+            - secretbox:
+                keys:
+                    - name: key2
+                      secret: vprqRzWmeWWnZAT7XER3p0n6a4ugbe7bd0Sl7FArxUo=
+          resources:
+            - secrets
+---
+apiVersion: v1alpha1
+kind: KubeServiceAccountConfig
+# The service account issuer configuration.
+issuer:
+    privateKey: | # The key which is used to sign the service account tokens.
+        -----BEGIN RSA PRIVATE KEY-----
+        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
+        -----END RSA PRIVATE KEY-----
+    issuerURL: https://talos.ramella.dev:6443 # The issuer URL which is used to sign the service account tokens.
+---
+apiVersion: v1alpha1
+kind: KubeAPIServerConfig
+image: registry.k8s.io/kube-apiserver:v1.37.1 # The container image used to run the kube-apiserver component.
+---
+apiVersion: v1alpha1
+kind: KubeControllerManagerConfig
+image: registry.k8s.io/kube-controller-manager:v1.37.1 # The container image used to run the kube-controller-manager component.
+---
+apiVersion: v1alpha1
+kind: KubeSchedulerConfig
+image: registry.k8s.io/kube-scheduler:v1.37.1 # The container image used to run the kube-scheduler component.
+# Provide configuration for the kube-scheduler static pod.
+config: {}
+---
+apiVersion: v1alpha1
+kind: KubeProxyConfig
+image: registry.k8s.io/kube-proxy:v1.37.1 # The container image used in the kube-proxy manifest.
+# Provide configuration for the kube-proxy.
+config: {}
+---
+apiVersion: v1alpha1
+kind: KubeFlannelCNIConfig
+backendType: vxlan # Type of the Flannel backend to use.
+backendPort: 4789 # UDP port used by Flannel for encapsulating traffic (if the backend type requires encapsulation).
+
+# # Extra arguments for 'flanneld'.
+# extraArgs:
+#     - --iface-can-reach=192.168.1.1
+---
+apiVersion: v1alpha1
+kind: KubeCoreDNSConfig
+enabled: true # By default, CoreDNS deployment is enabled.
+---
+apiVersion: v1alpha1
+kind: DHCPv4Config
+name: eno2 # Name of the link (interface).
+
+# # Raw value of the DUID to use as client identifier.
+# duidRaw: 00:01:00:01:23:45:67:89:ab:cd:ef:01:23:45
+---
+apiVersion: v1alpha1
+kind: Layer2VIPConfig
+name: 10.128.8.129 # IP address to be advertised as a Layer 2 VIP.
+link: eno2 # Name of the link to assign the VIP to.
+---
+apiVersion: v1alpha1
+kind: VLANConfig
+name: eno2.160 # Name of the VLAN link (interface) to be created.
+vlanID: 160 # VLAN ID to be used for the VLAN link.
+vlanMode: 802.1q # Set the VLAN mode to use.
+parent: eno2 # Name of the parent link (interface) on which the VLAN link will be created.
+up: true # Bring the link up or down.
+# Configure addresses to be statically assigned to the link.
+addresses:
+    - address: 10.128.8.163/27 # IP address to be assigned to the link.
+

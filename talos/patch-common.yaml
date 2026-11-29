@@ -3,11 +3,6 @@
 # Removes the control-plane NoSchedule taint so workloads run on all nodes.
 apiVersion: v1alpha1
 kind: KubeNodeConfig
-taints:
-  $patch: delete
-labels:
-  node.kubernetes.io/exclude-from-external-load-balancers:
-    $patch: delete
 nodeIP:
   validSubnets:
     - 10.128.8.128/27

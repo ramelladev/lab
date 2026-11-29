@@ -54,3 +54,25 @@ History
 config (libvirtd waits on /etc/passwd, zfs on /dev/zfs since the module isn't loaded), which blocks the boot sequence
 and Talos reboots the node after its ~70 min boot timeout. KubeVirt doesn't need host libvirtd. If an extension is
 ever added back, confirm `talosctl get machinestatus` shows stage "running" afterwards.
+
+
+Your image schematic ID is:
+058557b2e250983cdf714f7dbe0785dd2120d303c0f16ee87207a007bd095e58
+
+customization:
+    systemExtensions:
+        officialExtensions:
+            - siderolabs/intel-ucode
+            - siderolabs/nfs-utils
+            - siderolabs/nfsd
+            - siderolabs/qemu-guest-agent
+
+First Boot
+Here are the options for the initial boot of Talos Linux on a bare-metal machine or a generic virtual machine:
+
+ISO
+https://factory.talos.dev/image/058557b2e250983cdf714f7dbe0785dd2120d303c0f16ee87207a007bd095e58/v1.14.7/metal-amd64.iso(checksums)(signature)(ISO documentation)
+Disk Image (raw)
+https://factory.talos.dev/image/058557b2e250983cdf714f7dbe0785dd2120d303c0f16ee87207a007bd095e58/v1.14.7/metal-amd64.raw.zst(checksums)(signature)
+Disk Image (qcow2)
+https://factory.talos.dev/image/058557b2e250983cdf714f7dbe0785dd2120d303c0f16ee87207a007bd095e58/v1.14.7/metal-amd64.qcow2(checksums)(signature)
