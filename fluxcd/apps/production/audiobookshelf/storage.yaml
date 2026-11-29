@@ -3,6 +3,7 @@ kind: PersistentVolume
 metadata:
   name: audiobookshelf-audiobooks-pv
   namespace: audiobookshelf
+  storageClassName: ""
   labels:
     store: audiobookshelf-audiobooks
 spec:
@@ -20,6 +21,7 @@ kind: PersistentVolume
 metadata:
   name: audiobookshelf-metadata-pv
   namespace: audiobookshelf
+  storageClassName: ""
   labels:
     store: audiobookshelf-metadata
 spec:
