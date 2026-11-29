@@ -355,7 +355,7 @@ image: registry.k8s.io/kube-apiserver:v1.37.1 # The container image used to run 
 ---
 apiVersion: v1alpha1
 kind: KubeControllerManagerConfig
-image: registry.k8s.io/kube-controller-manager:v1.37.1 # The container image used to run the kube-controller-manager component.
+image: registry.k8s.io/kube-controller-manager:v1.37.3 # The container image used to run the kube-controller-manager component.
 ---
 apiVersion: v1alpha1
 kind: KubeSchedulerConfig
