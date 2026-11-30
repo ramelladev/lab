@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: n8n
+  name: n8n
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: n8n
+  template:
+    metadata:
+      labels:
+        app: n8n
+    spec:
+      containers:
+      - image: docker.io/n8nio/n8n
+        name: n8n
+      - image: ghcr.io/n8n-io/runners
+        name: runners
+      - image: ghcr.io/searxng/searxng
+        name: searxng
+      - image: ghcr.io/n8n-io/n8n-sandbox-service-api
+        name: n8n-sandbox-service-api
+      - image: ghcr.io/n8n-io/n8n-sandbox-service-api
+        name: n8n-sandbox-service-api
+      - image: ghcr.io/n8n-io/n8n-sandbox-service-runner-dind
+        name: n8n-sandbox-service-runner-dind

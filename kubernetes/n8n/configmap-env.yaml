@@ -1,0 +1,69 @@
+apiVersion: v1
+data:
+kind: ConfigMap
+metadata:
+  name: n8n-env
+  namespace: n8n
+# ---
+# apiVersion: v1
+# data:
+#   NUM_RUNNERS: '1'
+# kind: ConfigMap
+# metadata:
+#   name: sandbox-certs
+# ---
+# apiVersion: v1
+# data:
+#   SANDBOX_API_GRPC_TLS_CERT_FILE: /tls/api/grpc-server.crt
+#   SANDBOX_API_GRPC_TLS_KEY_FILE: /tls/api/grpc-server.key
+#   SANDBOX_API_GRPC_TLS_CLIENT_CA_FILE: /tls/api/ca.crt
+#   SANDBOX_API_RUNNER_CONTROL_GRPC_TLS_CA_FILE: /tls/api/ca.crt
+#   SANDBOX_API_RUNNER_CONTROL_GRPC_TLS_CERT_FILE: /tls/api/control-grpc-api-client.crt
+#   SANDBOX_API_RUNNER_CONTROL_GRPC_TLS_KEY_FILE: /tls/api/control-grpc-api-client.key
+#   SANDBOX_API_RUNNER_CONTROL_GRPC_TLS_SERVER_NAME: sandbox-runner-1
+# kind: ConfigMap
+# metadata:
+#   name: sandbox-api
+# ---
+# apiVersion: v1
+# data:
+#   SANDBOX_RUNNER_API_GRPC_ADDR: sandbox-api:9090
+#   SANDBOX_RUNNER_HTTP_BASE_URL: https://sandbox-runner-1:8080
+#   SANDBOX_RUNNER_CONTROL_GRPC_LISTEN_ADDR: ':9091'
+#   SANDBOX_RUNNER_CONTROL_GRPC_ADVERTISE_ADDR: sandbox-runner-1:9091
+#   SANDBOX_RUNNER_ID: runner-1
+#   SANDBOX_RUNNER_DOCKER_SANDBOX_IMAGE: ghcr.io/n8n-io/n8n-sandbox-service-sandbox:${N8N_SANDBOX_VERSION}
+#   SANDBOX_RUNNER_REGISTRATION_GRPC_CA_FILE: /tls/runner/ca.crt
+#   SANDBOX_RUNNER_REGISTRATION_GRPC_CERT_FILE: /tls/runner/grpc-client.crt
+#   SANDBOX_RUNNER_REGISTRATION_GRPC_KEY_FILE: /tls/runner/grpc-client.key
+#   SANDBOX_RUNNER_REGISTRATION_GRPC_SERVER_NAME: sandbox-api
+#   SANDBOX_RUNNER_CONTROL_GRPC_TLS_CERT_FILE: /tls/runner/control-grpc-server.crt
+#   SANDBOX_RUNNER_CONTROL_GRPC_TLS_KEY_FILE: /tls/runner/control-grpc-server.key
+#   SANDBOX_RUNNER_CONTROL_GRPC_TLS_CLIENT_CA_FILE: /tls/runner/ca.crt
+# kind: ConfigMap
+# metadata:
+#   name: sandbox-runner-1
+# ---
+# apiVersion: v1
+# data:
+#   N8N_VERSION: change-me-version-number
+#   N8N_SANDBOX_VERSION: change-me-sandbox-version-number
+#   N8N_RUNNERS_AUTH_TOKEN: change-me-runner-auth-token
+#   SANDBOX_API_KEYS: change-me-api-key
+#   SANDBOX_RUNNER_REGISTRATION_TOKEN: change-me-registration-token
+#   SANDBOX_API_RUNNER_REGISTRATION_TOKEN: change-me-registration-token
+#   SANDBOX_RUNNER_API_KEYS: change-me-runner-key
+#   N8N_SANDBOX_SERVICE_API_KEY: change-me-api-key
+#   SEARXNG_SECRET: change-me-searxng-secret
+#   N8N_INSTANCE_AI_SEARXNG_URL: http://searxng:8080
+# kind: ConfigMap
+# metadata:
+#   name: n8n
+# ---
+# apiVersion: v1
+# data:
+#   SEARXNG_SECRET: secret
+# kind: ConfigMap
+# metadata:
+#   name: searxng
+# ---
