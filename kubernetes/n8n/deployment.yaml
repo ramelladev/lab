@@ -22,8 +22,11 @@ spec:
       containers:
       - image: docker.io/n8nio/n8n
         name: n8n
+          securityContext:
+            allowPrivilegeEscalation: false
         ports:
-          - containerPort: 5678
+          - containerPort: 3008
+            protocol: TCP
         envFrom:
           - configMapRef:
               name: n8n-env
