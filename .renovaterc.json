@@ -4,5 +4,6 @@
     "fileMatch": [
       "\\.yaml$"
     ]
-  }
+  },
+  "includePaths": ["**/kubernetes/**"]
 }
