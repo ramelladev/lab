@@ -6,7 +6,6 @@ data:
 kind: ConfigMap
 metadata:
   name: n8n-env
-  namespace: n8n
 # ---
 # apiVersion: v1
 # data:

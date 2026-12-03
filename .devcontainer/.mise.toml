@@ -1,0 +1,6 @@
+[tools]
+terraform   = "latest"
+flux2       = "latest"
+k9s         = "latest"
+sops        = "latest"
+talosctl    = "latest"

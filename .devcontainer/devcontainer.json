@@ -1,0 +1,7 @@
+{
+  "name": "Fedora Dev",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "bjr"
+}
