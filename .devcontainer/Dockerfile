@@ -4,9 +4,10 @@ RUN dnf install -y \
     git curl wget unzip \
     tmux vim \
     age \
-    starship \
     python3 python3-pip \
     && dnf clean all
+
+RUN curl -sS https://starship.rs/install.sh | sh -s -- --yes
 
 RUN printf '[kubernetes]\nname=Kubernetes\nbaseurl=https://pkgs.k8s.io/core:/stable:/v1.37/rpm/\nenabled=1\ngpgcheck=1\ngpgkey=https://pkgs.k8s.io/core:/stable:/v1.37/rpm/repodata/repomd.xml.key\n' \
     > /etc/yum.repos.d/kubernetes.repo \
