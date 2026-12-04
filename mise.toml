@@ -1,6 +1,7 @@
 [tools]
 age = "latest"
 flux2 = "latest"
+helm = "latest"
 k9s = "latest"
 sops = "latest"
 talosctl = "latest"
