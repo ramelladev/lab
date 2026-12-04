@@ -31,6 +31,9 @@ spec:
       adminPassword: mischa
       ingress:
         enabled: true
+        annotations:
+          traefik.ingress.kubernetes.io/router.entrypoints: websecure
+          traefik.ingress.kubernetes.io/router.tls: true
         hosts:
           - grafana.ramella.dev
 
