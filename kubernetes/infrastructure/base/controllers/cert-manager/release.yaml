@@ -17,3 +17,8 @@ spec:
     crds: Create
   upgrade:
     crds: CreateReplace
+  values:
+    crds:
+      enabled: true
+    startupapicheck:
+      enabled: false

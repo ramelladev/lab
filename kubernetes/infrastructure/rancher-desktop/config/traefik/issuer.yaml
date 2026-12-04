@@ -5,7 +5,7 @@ metadata:
 spec:
   acme:
     server: https://acme-staging-v02.api.letsencrypt.org/directory
-    email: brandon@ramella.dev
+    email: 69dr6nf8c7@privaterelay.appleid.com
     privateKeySecretRef:
       name: letsencrypt-staging-key
     solvers:

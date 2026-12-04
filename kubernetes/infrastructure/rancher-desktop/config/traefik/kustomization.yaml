@@ -2,5 +2,6 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: traefik-system
 resources:
-  - letsencrypt-staging-key.yaml
+  - cloudflare-secret.yaml
   - issuer.yaml
+  - tls.yaml
