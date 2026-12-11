@@ -6,3 +6,4 @@ resources:
  - renovate
  - traefik
  - cert-manager
+ - tailscale
