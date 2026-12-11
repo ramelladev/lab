@@ -28,7 +28,7 @@ spec:
           kind: PrometheusRule
   values:
     grafana:
-      adminPassword: mischa
+      existingSecret: "grafana-admin"
       ingress:
         enabled: true
         annotations:
