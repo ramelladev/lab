@@ -3,3 +3,4 @@ kind: Kustomization
 namespace: babybuddy
 resources:
   - ../../base/babybuddy/
+  - ingress.yaml
