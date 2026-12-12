@@ -35,3 +35,11 @@ spec:
             secretKeyRef:
               name: babybuddy-db-secret
               key: password
+        volumeMounts:
+          - name: babybuddy-config
+            mountPath: /config
+
+      volumes:
+        - name: babybuddy-config
+          persistentVolumeClaim:
+            claimName: babybuddy-config-pvc
