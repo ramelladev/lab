@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: babybuddy
+  name: babybuddy
+  namespace: babybuddy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: babybuddy
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: babybuddy
+    spec:
+      containers:
+      - image: lscr.io/linuxserver/babybuddy
+        name: babybuddy
+        ports:
+        - containerPort: 8000
+        envFrom:
+        - configMapRef:
+            name: babybuddy-config
+        env:
+        - name: DB_USER
+          valueFrom:
+            secretKeyRef:
+              name: babybuddy-db-secret
+              key: username
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: babybuddy-db-secret
+              key: password
+        volumeMounts:
+          - name: babybuddy-config
+            mountPath: /config
+
+      volumes:
+        - name: babybuddy-config
+          persistentVolumeClaim:
+            claimName: babybuddy-config-pvc
