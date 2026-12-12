@@ -8,3 +8,4 @@ resources:
   - secrets.yaml
   - configmaps.yaml
   - storage.yaml
+  - service.yaml
