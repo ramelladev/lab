@@ -20,6 +20,9 @@ spec:
       containers:
       - image: ghcr.io/mealie-recipes/mealie:v3.32.0
         name: mealie
+        envFrom:
+        - configMapRef:
+            name: mealie-config
         ports:
           - containerPort: 9000
         volumeMounts:

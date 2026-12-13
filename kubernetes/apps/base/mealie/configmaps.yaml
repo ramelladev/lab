@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mealie-config
+  namespace: mealie
+data:
+  TZ: America/New_York
+  BASE_URL: https://mealie.ramella.dev
