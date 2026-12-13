@@ -3,5 +3,5 @@ kind: Kustomization
 resources:
   - audiobookshelf
   - babybuddy
-#  - linkding
-#  - mealie
+  - linkding
+  - mealie
