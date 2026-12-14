@@ -5,6 +5,6 @@ metadata:
   namespace: longhorn-system
 data:
   default-resource.yaml: |
-    "backup-target": "s3://longhorn@10.128.8.139/"
+    "backup-target": "s3://longhorn@us-east-1/"
     "backup-target-credential-secret": "s3-backup-secret"
     "backupstore-poll-interval": "180"
