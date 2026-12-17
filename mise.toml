@@ -1,5 +1,6 @@
 [tools]
 age = "latest"
+ansible = "latest"
 cloudflared = "latest"
 flux2 = "latest"
 helm = "latest"
@@ -9,4 +10,5 @@ sops = "latest"
 talosctl = "latest"
 terraform = "latest"
 tmux = "latest"
+uv = "latest"
 vim = "latest"
