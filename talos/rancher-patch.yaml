@@ -1,0 +1,30 @@
+# rancher-patch.yaml
+apiVersion: v1alpha1
+kind: HostnameConfig
+auto: "off"
+hostname: commander
+---
+apiVersion: v1alpha1
+kind: LinkConfig
+name: eth0
+up: true
+addresses:
+  - address: 10.128.8.126/26
+routes:
+  - gateway: 10.128.8.65
+---
+apiVersion: v1alpha1
+kind: ResolverConfig
+nameservers:
+  - address: 1.1.1.1
+---
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+installer:
+  image: factory.talos.dev/nocloud-installer/ca271d4e7fb6ec5f4919310a2565f8adc992d8a9e5c362b2f161c34de83c506e:v1.14.8
+---
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+taints:
+  node-role.kubernetes.io/control-plane:
+    $patch: delete
