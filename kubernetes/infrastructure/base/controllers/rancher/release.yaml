@@ -17,3 +17,7 @@ spec:
     crds: Create
   upgrade:
     crds: CreateReplace
+  valuesFrom:
+    - kind: ConfigMap
+      name: rancher-helm-values
+      valuesKey: values.yaml
