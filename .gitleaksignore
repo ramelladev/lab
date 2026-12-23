@@ -1,0 +1,14 @@
+1fdd908f2e9b9fc130e3b4b858f6023c1d7f13f5:mercury-workflows/phase-3-aks/main.tf:hashicorp-tf-password:56
+8d68c8a5abbddb780303f584e206da149b74014f:kubernetes/infrastructure/base/config/traefik/cloudflare-secret.yaml:generic-api-key:3
+8d68c8a5abbddb780303f584e206da149b74014f:kubernetes/infrastructure/base/config/traefik/cloudflare-secret.yaml:kubernetes-secret-yaml:2
+8d68c8a5abbddb780303f584e206da149b74014f:kubernetes/infrastructure/base/config/traefik/cloudflare-secret.yaml:generic-api-key:3
+64b9f23fab2e178c338d17f8f83dee55b1e5bfb5:mercury-workflows/phase-3-aks/main.tf:hashicorp-tf-password:56
+64b9f23fab2e178c338d17f8f83dee55b1e5bfb5:mercury-workflows/phase-4-k8s-infra/main.tf:hashicorp-tf-password:59
+8ae24813747b66f5e5fc5854231971d7490ab061:talos/10.128.8.129-control.yaml:generic-api-key:7
+8ae24813747b66f5e5fc5854231971d7490ab061:talos/10.128.8.129-control.yaml:generic-api-key:46
+8ae24813747b66f5e5fc5854231971d7490ab061:talos/10.128.8.129-control.yaml:generic-api-key:290
+8ae24813747b66f5e5fc5854231971d7490ab061:talos/10.128.8.129-control.yaml:private-key:198
+8ae24813747b66f5e5fc5854231971d7490ab061:talos/10.128.8.129-control.yaml:private-key:224
+8ae24813747b66f5e5fc5854231971d7490ab061:talos/10.128.8.129-control.yaml:private-key:299
+8ae24813747b66f5e5fc5854231971d7490ab061:talos/10.128.8.129-control.yaml:private-key:11
+8ae24813747b66f5e5fc5854231971d7490ab061:talos/10.128.8.129-control.yaml:private-key:52
