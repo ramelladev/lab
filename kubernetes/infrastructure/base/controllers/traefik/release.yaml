@@ -19,8 +19,7 @@ spec:
     crds: Create
   upgrade:
     crds: CreateReplace
-  values:
-    tlsStore:
-      default:
-        defaultCertificate:
-          secretName: wildcard-tls
+  valuesFrom:
+    - kind: ConfigMap
+      name: traefik-helm-values
+      valuesKey: values.yaml

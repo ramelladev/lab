@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rancher-helm-values
+  namespace: cattle-system
+  labels:
+    reconcile.fluxcd.io/watch: Enabled
+data:
+  values.yaml: |
+    hostname: rancher.ramella.dev
+    replicas: 1
+    agentTLSMode: strict
+
+    tls: ingress
+
+    ingress:
+      enabled: true
+      ingressClassName: traefik
+      tls:
+        source: secret
+        secretName: tls-rancher-ingress
