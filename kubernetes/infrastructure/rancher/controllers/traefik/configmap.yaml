@@ -8,7 +8,8 @@ metadata:
 data:
   values.yaml: |
     service:
-      type: ClusterIP
+      spec:
+        type: ClusterIP
 
     ports:
       web:
