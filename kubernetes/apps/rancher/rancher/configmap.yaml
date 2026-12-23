@@ -9,7 +9,7 @@ data:
   values.yaml: |
     hostname: rancher.ramella.dev
     replicas: 1
-    agentTLSMode: strict
+    agentTLSMode: system-store
 
     tls: ingress
 
