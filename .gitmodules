@@ -1,3 +1,0 @@
-[submodule "homelab-iac"]
-	path = homelab-iac
-	url = git@github.com:ramelladev/homelab-iac
