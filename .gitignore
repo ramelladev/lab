@@ -1,3 +1,18 @@
 .terraform
 talos/workdir/*
 !talos/workdir/.gitkeep
+# Your values and tokens
+.env
+*.tfvars
+
+# Terraform's working files and state
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# Rancher's CA, your kubeconfigs and your public keys
+kubeconfig/*
+!kubeconfig/.gitkeep
+terraform/authorized_keys

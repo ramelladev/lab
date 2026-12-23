@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars and put in your own values.
+# The values below are the course build's: host britannia, range 10.160.0.0/24.
+
+proxmox_node         = "britannia"      # your node's name (hostname -s on the host)
+proxmox_node_address = "10.160.0.1"     # the host's address on vmbr0
+gateway              = "10.160.0.1"     # the same address: the host routes the VMs out
+kubernetes_version   = "v1.35.10+rke2r1" # a version Rancher lists under Create, Custom
+node_user            = "mischa"         # your user on the nodes
+
+# One line per node: its VM id, a free address in your range, its Rancher roles.
+# Every node gets all three roles: three etcd members and three API servers, so the
+# cluster keeps answering while one node reboots, and your apps can run on all three.
+nodes = {
+  "exercitus-i"   = { vm_id = 301, address = "10.160.0.245", roles = ["etcd", "controlplane", "worker"] }
+  "exercitus-ii"  = { vm_id = 302, address = "10.160.0.246", roles = ["etcd", "controlplane", "worker"] }
+  "exercitus-iii" = { vm_id = 303, address = "10.160.0.247", roles = ["etcd", "controlplane", "worker"] }
+}

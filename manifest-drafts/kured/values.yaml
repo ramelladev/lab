@@ -1,0 +1,12 @@
+# kured, the Kubernetes Reboot Daemon. When a node needs a reboot (the file
+# /var/run/reboot-required exists on it), kured takes a lock, drains the node,
+# reboots it and uncordons it, one node at a time. Chart 6.1.0 (kured 1.23.0),
+# installed with the helm command in module 15.
+configuration:
+  period: "1m" # look for the file every minute (the default is once an hour)
+
+  # A reboot window, so nodes only reboot at night. Off for the first run; once you
+  # have seen kured work, uncomment these three, set your time zone and install again.
+  # timeZone: "Europe/Amsterdam"
+  # startTime: "02:00"
+  # endTime: "05:00"

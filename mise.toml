@@ -1,16 +1,19 @@
 [tools]
 age = "latest"
-ansible = "latest"
 cloudflared = "latest"
 flux2 = "latest"
 gitleaks = "latest"
 helm = "latest"
+jq = "latest"
 k9s = "latest"
 kubectl = "latest"
 kustomize = "latest"
 sops = "latest"
 talosctl = "latest"
 terraform = "latest"
-tmux = "latest"
 uv = "latest"
-vim = "latest"
+
+[env]
+# Your Proxmox and Rancher values: copy .env.example to .env and fill it in.
+# .env is git-ignored, so your tokens never end up in git.
+_.file = ".env"
