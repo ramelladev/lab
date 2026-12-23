@@ -3,3 +3,4 @@ kind: Kustomization
 resources:
  - cloudflare-secret.yaml
  - issuer.yaml
+ - tls.yaml

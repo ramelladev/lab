@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: traefik-helm-values
+  namespace: traefik-system
+  labels:
+    reconcile.fluxcd.io/watch: Enabled
+data:
+  values.yaml: |
+    service:
+      type: ClusterIP
+
+    ports:
+      web:
+        hostPort: 80
+      websecure:
+        hostPort: 443

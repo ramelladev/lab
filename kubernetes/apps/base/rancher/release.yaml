@@ -4,10 +4,11 @@ metadata:
   name: rancher
 spec:
   interval: 30m
+  timeout: 15m
   chart:
     spec:
       chart: rancher
-      version: "v2.16.x"
+      version: "2.16.x"
 
       sourceRef:
         kind: HelmRepository

@@ -1,8 +1,8 @@
 apiVersion: cert-manager.io/v1
 kind: Issuer
-namespace: cattle-system
 metadata:
   name: letsencrypt-production
+  namespace: cattle-system
 spec:
   acme:
     server: https://acme-v02.api.letsencrypt.org/directory
