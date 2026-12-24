@@ -9,10 +9,9 @@ I'm learning in public, and this repo is the trail.
 Flux handles GitOps for my clusters. My current favorite deployments are Audiobookshelf, Baby Buddy, and Mealie.
 
 ```text
-kubernetes/
-  apps/             app manifests: shared base plus per-cluster folders
-  clusters/         Flux entry point for each cluster
-  infrastructure/   controllers and their configuration
+apps/             app manifests: shared base plus per-cluster folders
+clusters/         Flux entry point for each cluster
+infrastructure/   controllers and their configuration
 talos/              Talos patches (workdir/ is ignored by Git)
 manifest-drafts/    experiments and works in progress
 scripts/            helper scripts

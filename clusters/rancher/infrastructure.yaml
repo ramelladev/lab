@@ -10,7 +10,7 @@ spec:
   sourceRef:
     kind: GitRepository
     name: flux-system
-  path: ./kubernetes/infrastructure/rancher/controllers
+  path: ./infrastructure/rancher/controllers
   prune: true
   wait: true
   decryption:
@@ -30,7 +30,7 @@ spec:
   sourceRef:
     kind: GitRepository
     name: flux-system
-  path: ./kubernetes/infrastructure/rancher/config
+  path: ./infrastructure/rancher/config
   prune: true
   wait: true
   dependsOn:

@@ -15,6 +15,6 @@ spec:
   sync:
     kind: GitRepository
     url: https://github.com/ramelladev/lab.git
-    ref: refs/heads/main
-    path: kubernetes/clusters/ramelladev
+    ref: refs/heads/production
+    path: clusters/ramelladev
     pullSecret: flux-system

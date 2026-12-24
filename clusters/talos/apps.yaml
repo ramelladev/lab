@@ -10,7 +10,7 @@ spec:
   sourceRef:
     kind: GitRepository
     name: flux-system
-  path: ./kubernetes/apps/talos
+  path: ./apps/talos
   prune: true
   decryption:
     provider: sops

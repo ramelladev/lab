@@ -10,7 +10,7 @@ spec:
   sourceRef:
     kind: GitRepository
     name: flux-system
-  path: ./kubernetes/infrastructure/ramelladev/controllers
+  path: ./infrastructure/ramelladev/controllers
   prune: true
   wait: true
   decryption:
@@ -30,7 +30,7 @@ spec:
   sourceRef:
     kind: GitRepository
     name: flux-system
-  path: ./kubernetes/infrastructure/ramelladev/config
+  path: ./infrastructure/ramelladev/config
   prune: true
   wait: true
   dependsOn:

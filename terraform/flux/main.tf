@@ -24,7 +24,7 @@ module "flux" {
   create_bootstrap_namespace = false
 
   gitops_resources = {
-    instance_yaml = file("${local.repo_root}/kubernetes/clusters/${var.cluster_name}/flux-system/flux-instance.yaml")
+    instance_yaml = file("${local.repo_root}/clusters/${var.cluster_name}/flux-system/flux-instance.yaml")
   }
 
   managed_resources = {

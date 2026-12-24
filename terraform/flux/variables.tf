@@ -1,5 +1,5 @@
 variable "cluster_name" {
-  description = "Must match the cluster stage: selects the kubeconfig and kubernetes/clusters/<name>."
+  description = "Must match the cluster stage: selects the kubeconfig and clusters/<name>."
   type        = string
   default     = "ramelladev"
 }

@@ -5,5 +5,5 @@
       "\\.yaml$"
     ]
   },
-  "includePaths": ["**/kubernetes/**"]
+  "includePaths": ["apps/**", "infrastructure/**", "clusters/**"]
 }

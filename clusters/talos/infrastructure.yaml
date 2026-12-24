@@ -10,7 +10,7 @@ spec:
   sourceRef:
     kind: GitRepository
     name: flux-system
-  path: ./kubernetes/infrastructure/talos/controllers
+  path: ./infrastructure/talos/controllers
   prune: true
   wait: true
   decryption:
@@ -30,7 +30,7 @@ spec:
   sourceRef:
     kind: GitRepository
     name: flux-system
-  path: ./kubernetes/infrastructure/talos/config
+  path: ./infrastructure/talos/config
   prune: true
   wait: true
   dependsOn:
