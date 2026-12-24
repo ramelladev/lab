@@ -8,7 +8,7 @@ metadata:
 spec:
   interval: 1m0s
   ref:
-    branch: main
+    branch: stable
   secretRef:
     name: flux-system
   url: https://github.com/ramelladev/lab.git
@@ -20,7 +20,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m0s
-  path: ./kubernetes/clusters/rancher
+  path: ./clusters/rancher
   prune: true
   sourceRef:
     kind: GitRepository
