@@ -1,8 +1,8 @@
 apiVersion: metallb.io/v1beta1
 kind: IPAddressPool
 metadata:
-  name: dmz-pool
+  name: ip-pool
   namespace: metallb-system
 spec:
   addresses:
-  - 10.128.8.167-10.128.8.189
+  - 10.128.8.100-10.128.8.125

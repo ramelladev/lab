@@ -4,5 +4,3 @@ namespace: mealie
 resources:
   - ../../base/mealie/
   - ingress.yaml
-  - cloudflare-secret.yaml
-  - cloudflare.yaml

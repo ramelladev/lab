@@ -9,7 +9,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: mealie.ramella.dev
+    - host: localhost
       http:
         paths:
           - backend:
