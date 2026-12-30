@@ -25,10 +25,10 @@ spec:
             name: mealie-config
         ports:
           - containerPort: 9000
-        volumeMounts:
-          - mountPath: /app/data
-            name: mealie-data
-      volumes:
-        - name: mealie-data
-          persistentVolumeClaim:
-            claimName: mealie-data
+#        volumeMounts:
+#          - mountPath: /app/data
+#            name: mealie-data
+#      volumes:
+#        - name: mealie-data
+#          persistentVolumeClaim:
+#            claimName: mealie-data
