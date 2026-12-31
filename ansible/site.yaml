@@ -6,7 +6,7 @@
   vars:
     admin_user: ramelladev
     repo_url: https://github.com/ramelladev/lab.git
-    repo_branch: testing
+    repo_branch: stable
     age_key_file: /etc/sops/age/keys.txt
     sops_version: "3.13.3"
     k3s_channel: v1.37
