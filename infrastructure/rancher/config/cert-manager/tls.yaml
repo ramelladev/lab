@@ -10,4 +10,4 @@ spec:
     kind: Issuer
     group: cert-manager.io
   dnsNames:
-    - rancher.ramella.dev
+    - commander.ramella.dev
