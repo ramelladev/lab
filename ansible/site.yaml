@@ -1,5 +1,3 @@
-# Starter playbook, untested. Suggested repo path: ansible/site.yml
-# Replace every CHANGEME before the first run.
 - name: Management node
   hosts: localhost
   connection: local
@@ -8,15 +6,16 @@
   vars:
     admin_user: ramelladev
     repo_url: https://github.com/ramelladev/lab.git
+    repo_branch: testing
     age_key_file: /etc/sops/age/keys.txt
-    sops_version: "3.11.0"            # check for a newer release
-    k3s_channel: v1.34                # must be supported by your Rancher version
-    flux_version: CHANGEME            # release tag, e.g. v2.x.y
-    flux_path: ./fluxcd/clusters/g5   # manifests for this node only
-    zfs_disks:                        # ls -l /dev/disk/by-id/
-      - /dev/disk/by-id/CHANGEME-1
-      - /dev/disk/by-id/CHANGEME-2
-    uos_installer_url: ""             # from ui.com, empty = skip
+    sops_version: "3.13.3"
+    k3s_channel: v1.37
+    flux_version: v2.10.2
+    flux_path: ./clusters/rancher
+    zfs_disks:
+      - /dev/disk/by-id/ata-SPCC_Solid_State_Disk_0E7B0708147400083399
+      - /dev/disk/by-id/ata-Samsung_SSD_860_EVO_500GB_S598NZFN630979Z
+    uos_installer_url: "https://fw-download.ubnt.com/data/unifi-os-server/dfa9-linux-x64-6.0.27-e48ba1cc-6d25-52a0-a95b-bc97d6e517cf.27-x64"
 
   tasks:
     - name: Base packages
@@ -106,11 +105,11 @@
           spec:
             interval: 5m
             url: {{ repo_url }}
-            ref: {branch: main}
+            ref: {branch: { repo_branch}}
           ---
           apiVersion: kustomize.toolkit.fluxcd.io/v1
           kind: Kustomization
-          metadata: {name: g5, namespace: flux-system}
+          metadata: {name: rancher, namespace: flux-system}
           spec:
             interval: 10m
             path: {{ flux_path }}
@@ -151,7 +150,7 @@
 
           [Service]
           Type=oneshot
-          ExecStart=/usr/bin/ansible-pull -U {{ repo_url }} -C main ansible/site.yml
+          ExecStart=/usr/bin/ansible-pull -U {{ repo_url }} -C {{ repo_branch }}  ansible/site.yaml
 
     - name: ansible-pull timer
       ansible.builtin.copy:
