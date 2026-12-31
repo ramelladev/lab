@@ -4,3 +4,17 @@ namespace: mealie
 resources:
   - ../../base/mealie/
   - ingress.yaml
+patches:
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: mealie
+        namespace: mealie
+      spec:
+        template:
+          spec:
+            volumes:
+              - name: mealie-data
+                persistentVolumeClaim: null
+                emptyDir: {}

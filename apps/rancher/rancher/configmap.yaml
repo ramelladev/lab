@@ -7,7 +7,7 @@ metadata:
     reconcile.fluxcd.io/watch: Enabled
 data:
   values.yaml: |
-    hostname: rancher.ramella.dev
+    hostname: commander.ramella.dev
     replicas: 1
     agentTLSMode: system-store
 

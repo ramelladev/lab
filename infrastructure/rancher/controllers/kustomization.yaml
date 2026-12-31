@@ -3,4 +3,3 @@ kind: Kustomization
 resources:
   - rancher
   - cert-manager
-  - traefik
