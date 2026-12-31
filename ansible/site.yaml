@@ -105,7 +105,7 @@
           spec:
             interval: 5m
             url: {{ repo_url }}
-            ref: {branch: { repo_branch}}
+            ref: {branch: "{{ repo_branch}}"}
           ---
           apiVersion: kustomize.toolkit.fluxcd.io/v1
           kind: Kustomization
