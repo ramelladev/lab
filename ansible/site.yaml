@@ -1,0 +1,172 @@
+# Starter playbook, untested. Suggested repo path: ansible/site.yml
+# Replace every CHANGEME before the first run.
+- name: Management node
+  hosts: localhost
+  connection: local
+  become: true
+
+  vars:
+    admin_user: ramelladev
+    repo_url: https://github.com/ramelladev/lab.git
+    age_key_file: /etc/sops/age/keys.txt
+    sops_version: "3.11.0"            # check for a newer release
+    k3s_channel: v1.34                # must be supported by your Rancher version
+    flux_version: CHANGEME            # release tag, e.g. v2.x.y
+    flux_path: ./fluxcd/clusters/g5   # manifests for this node only
+    zfs_disks:                        # ls -l /dev/disk/by-id/
+      - /dev/disk/by-id/CHANGEME-1
+      - /dev/disk/by-id/CHANGEME-2
+    uos_installer_url: ""             # from ui.com, empty = skip
+
+  tasks:
+    - name: Base packages
+      ansible.builtin.apt:
+        name: [git, curl, ansible, zfsutils-linux, docker.io, docker-buildx,
+               docker-compose-v2, podman, slirp4netns, uidmap, openssh-server]
+        update_cache: true
+
+    - name: Install sops
+      ansible.builtin.get_url:
+        url: "https://github.com/getsops/sops/releases/download/v{{ sops_version }}/sops-v{{ sops_version }}.linux.amd64"
+        checksum: "sha256:https://github.com/getsops/sops/releases/download/v{{ sops_version }}/sops-v{{ sops_version }}.checksums.txt"
+        dest: /usr/local/bin/sops
+        mode: "0755"
+
+    - name: Check for encrypted vars
+      ansible.builtin.stat:
+        path: "{{ playbook_dir }}/secrets.sops.yaml"
+      register: secrets_file
+
+    - name: Load encrypted vars
+      community.sops.load_vars:
+        file: "{{ playbook_dir }}/secrets.sops.yaml"
+        age_keyfile: "{{ age_key_file }}"
+      when: secrets_file.stat.exists
+      no_log: true
+
+    - name: Admin can use Docker (root-equivalent)
+      ansible.builtin.user:
+        name: "{{ admin_user }}"
+        groups: docker
+        append: true
+
+    # ZFS: creates the mirror only if ssdpool is absent. Never uses -f.
+    - name: Check for pool
+      ansible.builtin.command: zpool list -H ssdpool
+      register: pool
+      failed_when: false
+      changed_when: false
+
+    - name: Create mirrored pool
+      ansible.builtin.command:
+        argv: "{{ ['zpool', 'create', 'ssdpool', 'mirror'] + zfs_disks }}"
+      when: pool.rc != 0
+
+    - name: Download k3s installer
+      ansible.builtin.get_url:
+        url: https://get.k3s.io
+        dest: /usr/local/sbin/k3s-install.sh
+        mode: "0755"
+
+    - name: Install k3s
+      ansible.builtin.command: /usr/local/sbin/k3s-install.sh
+      environment:
+        INSTALL_K3S_CHANNEL: "{{ k3s_channel }}"
+      args:
+        creates: /usr/local/bin/k3s
+
+    - name: Install Flux
+      ansible.builtin.command: >
+        k3s kubectl apply --server-side -f
+        https://github.com/fluxcd/flux2/releases/download/{{ flux_version }}/install.yaml
+      register: flux
+      retries: 5
+      delay: 15
+      until: flux.rc == 0
+      changed_when: false
+
+    - name: Give Flux the age key
+      ansible.builtin.shell: |
+        set -o pipefail
+        k3s kubectl create secret generic sops-age -n flux-system \
+          --from-file=age.agekey={{ age_key_file }} \
+          --dry-run=client -o yaml | k3s kubectl apply -f -
+      args:
+        executable: /bin/bash
+      changed_when: false
+      no_log: true
+
+    - name: Point Flux at the repo (public, so no token needed)
+      ansible.builtin.command: k3s kubectl apply -f -
+      args:
+        stdin: |
+          apiVersion: source.toolkit.fluxcd.io/v1
+          kind: GitRepository
+          metadata: {name: lab, namespace: flux-system}
+          spec:
+            interval: 5m
+            url: {{ repo_url }}
+            ref: {branch: main}
+          ---
+          apiVersion: kustomize.toolkit.fluxcd.io/v1
+          kind: Kustomization
+          metadata: {name: g5, namespace: flux-system}
+          spec:
+            interval: 10m
+            path: {{ flux_path }}
+            prune: true
+            sourceRef: {kind: GitRepository, name: lab}
+            decryption:
+              provider: sops
+              secretRef: {name: sops-age}
+      changed_when: false
+
+    - name: Install UniFi OS Server once
+      when: uos_installer_url | length > 0
+      block:
+        - name: Check for existing service
+          ansible.builtin.command: systemctl cat uosserver.service
+          register: uos
+          failed_when: false
+          changed_when: false
+
+        - name: Download installer
+          ansible.builtin.get_url:
+            url: "{{ uos_installer_url }}"
+            dest: /root/uos-installer
+            mode: "0700"
+          when: uos.rc != 0
+
+        - name: Run installer
+          ansible.builtin.shell: echo y | /root/uos-installer
+          when: uos.rc != 0
+
+    - name: ansible-pull service
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/ansible-pull.service
+        content: |
+          [Unit]
+          After=network-online.target
+          Wants=network-online.target
+
+          [Service]
+          Type=oneshot
+          ExecStart=/usr/bin/ansible-pull -U {{ repo_url }} -C main ansible/site.yml
+
+    - name: ansible-pull timer
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/ansible-pull.timer
+        content: |
+          [Timer]
+          OnBootSec=5m
+          OnUnitActiveSec=30m
+
+          [Install]
+          WantedBy=timers.target
+
+    - name: Enable timer
+      ansible.builtin.systemd_service:
+        name: ansible-pull.timer
+        enabled: true
+        state: started
+        daemon_reload: true
