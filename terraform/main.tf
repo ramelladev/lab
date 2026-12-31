@@ -111,7 +111,7 @@ resource "proxmox_virtual_environment_vm" "node" {
   network_device {
     bridge = "vmbr0"
     model  = "virtio"
-    vlan_id = 64
+    vlan_id = each.value.vlan_id
   }
 
   serial_device {}
@@ -131,7 +131,7 @@ resource "proxmox_virtual_environment_vm" "node" {
 
     ip_config {
       ipv4 {
-        address = "${each.value.address}/26"
+        address = "${each.value.address}/${each.value.cidr}"
         gateway = var.gateway
       }
     }

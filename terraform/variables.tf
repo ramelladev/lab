@@ -63,7 +63,9 @@ variable "nodes" {
   type = map(object({
     pve_node = string
     vm_id   = number
+    vlan_id = optional(number, 1)
     address = string
+    cidr    = optional(number, 24)
     roles   = list(string)
     cores   = optional(number, 2)
     memory  = optional(number, 4096)
