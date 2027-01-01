@@ -4,8 +4,8 @@ resources:
 # - kube-prometheus-stack
 # - cnpg
  - metallb
- - renovate
+# - renovate
  - traefik
  - cert-manager
- - tailscale
+# - tailscale
  - longhorn

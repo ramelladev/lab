@@ -2,8 +2,7 @@
 apiVersion: metallb.io/v1beta1
 kind: L2Advertisement
 metadata:
-  name: dmz
-  namespace: metallb-system
+  name: l2a
 spec:
   ipAddressPools:
-    - dmz-pool
+    - ip-pool

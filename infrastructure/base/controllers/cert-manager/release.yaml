@@ -20,5 +20,3 @@ spec:
   values:
     crds:
       enabled: true
-    startupapicheck:
-      enabled: false
