@@ -3,6 +3,6 @@ kind: Kustomization
 namespace: mealie
 resources:
   - ../../base/mealie/
-  - ingress.yaml
+#  - ingress.yaml
   - cloudflare-secret.yaml
   - cloudflare.yaml

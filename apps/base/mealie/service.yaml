@@ -6,7 +6,7 @@ metadata:
   name: mealie
   namespace: mealie
   annotations:
-      metallb.universe.tf/address-pool: dmz-pool
+      metallb.universe.tf/address-pool: ip-pool
 spec:
   ports:
   - port: 9000
