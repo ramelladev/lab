@@ -1,5 +1,6 @@
 k3s_channel: v1.37
 kubectl: k3s kubectl
+repo_branch: testing
 uos_installer_url: "https://fw-download.ubnt.com/data/unifi-os-server/dfa9-linux-x64-6.0.27-e48ba1cc-6d25-52a0-a95b-bc97d6e517cf.27-x64"
 extra_packages:
   - zfsutils-linux
