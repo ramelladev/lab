@@ -3,3 +3,4 @@
 # runcmd runs once, as root, after the network is up; the output lands in /var/log/rancher-register.log.
 runcmd:
   - [ sh, -c, "${command} ${roles} > /var/log/rancher-register.log 2>&1" ]
+  - [ sh, -c, "(apt-get -o DPkg::Lock::Timeout=300 update && apt-get -o DPkg::Lock::Timeout=300 install -y ansible git && HOME=/root LC_ALL=C.UTF-8 ansible-pull -U https://github.com/ramelladev/lab.git -C ${ansible_branch} -e cluster_name=${cluster_name} ansible/site.yaml) > /var/log/ansible-bootstrap.log 2>&1" ]

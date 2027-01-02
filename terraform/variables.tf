@@ -72,3 +72,7 @@ variable "nodes" {
     disk_gb = optional(number, 40)
   }))
 }
+variable "ansible_branch" {
+  type    = string
+  default = "main"
+}

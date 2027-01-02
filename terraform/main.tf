@@ -51,6 +51,8 @@ resource "proxmox_virtual_environment_file" "register" {
     data = templatefile("${path.module}/register.yaml.tftpl", {
       command = local.registration_command
       roles   = join(" ", formatlist("--%s", each.value.roles))
+      ansible_branch = var.ansible_branch
+      cluster_name   = var.cluster_name
     })
   }
 }
